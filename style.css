@@ -1,0 +1,116 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(270deg, purple, pink, red, burgundy);
+  background-size: 800% 800%;
+  animation: gradientShift 20s ease infinite;
+  margin: 0;
+  text-align: center;
+  overflow-x: hidden;   /* no sideways scroll */
+  overflow-y: auto;     /* allow vertical scroll */
+  min-height: 100vh;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  background: rgba(255, 182, 193, 0.8);
+  padding: 20px;
+  border-radius: 0 0 20px 20px;
+}
+
+h1 {
+  color: #fff;
+  font-size: 2em;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+}
+
+.start-btn {
+  margin: 20px;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  background: #ff69b4;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #ff1493;
+}
+
+.slideshow-container {
+  display: none; /* hidden until button clicked */
+  margin: 20px auto;
+  width: 90%;          /* responsive width */
+  max-width: 500px;    /* cap size on large screens */
+}
+
+.slideshow-container img {
+  width: 100%;
+  height: auto;        /* keep aspect ratio */
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.slideshow-container img.show {
+  opacity: 1;
+}
+
+/* Floating balloons */
+.balloons::before, .balloons::after {
+  content: "🎈";
+  position: fixed;
+  font-size: 30px;
+  animation: float 6s infinite ease-in-out;
+}
+.balloons::before { left: 10%; bottom: 10%; }
+.balloons::after { right: 10%; bottom: 15%; }
+
+/* Floating flowers */
+.flowers::before, .flowers::after {
+  content: "🌸";
+  position: fixed;
+  font-size: 28px;
+  animation: float 7s infinite ease-in-out;
+}
+.flowers::before { left: 15%; bottom: 20%; }
+.flowers::after { right: 15%; bottom: 25%; }
+
+/* Rising bubbles */
+.bubbles::before, .bubbles::after {
+  content: "🫧";
+  position: fixed;
+  font-size: 24px;
+  animation: rise 8s infinite linear;
+}
+.bubbles::before { left: 30%; bottom: 0; }
+.bubbles::after { right: 30%; bottom: 0; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-600px); opacity: 0; }
+}
+
+footer {
+  background: rgba(255, 182, 193, 0.8);
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 20px 20px 0 0;
+}
